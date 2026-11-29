@@ -1,0 +1,25 @@
+{
+  "widgets": [
+    {"type": "alarm", "x": 0, "y": 0, "width": 24, "height": 3,
+     "properties": {"title": "Alarms",
+       "alarms": ["arn:aws:cloudwatch:eu-north-1:012875038360:alarm:sis3-dlq-not-empty"]}},
+    {"type": "metric", "x": 0, "y": 3, "width": 12, "height": 6,
+     "properties": {"title": "Traffic: orders by outcome", "region": "eu-north-1", "view": "timeSeries",
+       "stat": "Sum", "period": 60,
+       "metrics": [["SIS3/Orders", "OrdersHandled", "Outcome", "processed"],
+                   ["...", "duplicate"], ["...", "failed"]]}},
+    {"type": "metric", "x": 12, "y": 3, "width": 12, "height": 6,
+     "properties": {"title": "Errors: failed orders", "region": "eu-north-1", "view": "timeSeries",
+       "stat": "Sum", "period": 60,
+       "metrics": [["SIS3/Orders", "OrdersHandled", "Outcome", "failed"],
+                   ["AWS/Lambda", "Errors", "FunctionName", "sis3-dev-Consumer-MK0zzsU52hYh"]]}},
+    {"type": "metric", "x": 0, "y": 9, "width": 12, "height": 6,
+     "properties": {"title": "Latency: Lambda duration p99", "region": "eu-north-1", "view": "timeSeries",
+       "stat": "p99", "period": 60,
+       "metrics": [["AWS/Lambda", "Duration", "FunctionName", "sis3-dev-Consumer-MK0zzsU52hYh"]]}},
+    {"type": "metric", "x": 12, "y": 9, "width": 12, "height": 6,
+     "properties": {"title": "Saturation: messages waiting in DLQ", "region": "eu-north-1", "view": "timeSeries",
+       "stat": "Maximum", "period": 60,
+       "metrics": [["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "sis3-dev-OrdersDLQ-YLLr5V34guFR"]]}}
+  ]
+}
